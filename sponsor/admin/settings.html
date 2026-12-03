@@ -1,13 +1,47 @@
-<!-- Sponsor Plugin Dedicated Settings Section -->
+{% set lang = current_lang | default('en') %}
+{% if lang == 'ko' %}
+  {% set t_title = '2. 스폰 받을 금액 설정 (금액별 구분)' %}
+  {% set t_sub = '여러 금액 옵션을 등록하면 방문자가 결제 모달에서 원하는 금액을 직접 선택해 결제할 수 있습니다.' %}
+  {% set t_add = '금액 옵션 추가' %}
+  {% set t_ph = '구분 이름 (예: ☕ 커피 1잔)' %}
+  {% set d_t1 = '☕ 커피 1잔' %}
+  {% set d_t2 = '🍰 커피 + 케이크' %}
+  {% set d_t3 = '🚀 든든한 응원' %}
+{% elif lang == 'ja' %}
+  {% set t_title = '2. スポンサー金額設定 (金額別オプション)' %}
+  {% set t_sub = '複数の金額オプションを設定すると、決済モーダルで選択して支払えます。' %}
+  {% set t_add = '金額オプション追加' %}
+  {% set t_ph = 'オプション名 (例: ☕ コーヒー1杯)' %}
+  {% set d_t1 = '☕ コーヒー1杯' %}
+  {% set d_t2 = '🍰 コーヒー + ケーキ' %}
+  {% set d_t3 = '🚀 サポーター応援' %}
+{% elif lang == 'zh' %}
+  {% set t_title = '2. 赞助金额设置 (多档位选择)' %}
+  {% set t_sub = '添加多个金额选项后，访客可在支付弹窗中自由选择赞助档位。' %}
+  {% set t_add = '添加金额选项' %}
+  {% set t_ph = '档位名称 (例如: ☕ 一杯咖啡)' %}
+  {% set d_t1 = '☕ 一杯咖啡' %}
+  {% set d_t2 = '🍰 咖啡 + 蛋糕' %}
+  {% set d_t3 = '🚀 强力支持' %}
+{% else %}
+  {% set t_title = '2. Sponsorship Amount Tiers' %}
+  {% set t_sub = 'Configure multiple amount options so supporters can pick a tier in the checkout modal.' %}
+  {% set t_add = 'Add Tier' %}
+  {% set t_ph = 'Tier label (e.g. ☕ 1 Coffee)' %}
+  {% set d_t1 = '☕ 1 Coffee' %}
+  {% set d_t2 = '🍰 Coffee & Cake' %}
+  {% set d_t3 = '🚀 Super Supporter' %}
+{% endif %}
+
 <input type="hidden" name="coffee_usd" id="fallbackCoffeeUsd" value="{{ pay_cfg.coffee_usd }}">
 
 <div class="card">
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
         <div>
-            <h3 style="margin:0;"><i class="fas fa-dollar-sign"></i> 2. 스폰 받을 금액 설정 (금액별 구분)</h3>
-            <p style="margin:4px 0 0; font-size:12.5px; color:var(--muted);">여러 금액 옵션을 등록하면 방문자가 결제 모달에서 원하는 금액을 직접 선택해 결제할 수 있습니다.</p>
+            <h3 style="margin:0;"><i class="fas fa-dollar-sign"></i> {{ t_title }}</h3>
+            <p style="margin:4px 0 0; font-size:12.5px; color:var(--muted);">{{ t_sub }}</p>
         </div>
-        <button type="button" class="btn" onclick="addSponsorTierRow('', '')"><i class="fas fa-plus"></i> 금액 옵션 추가</button>
+        <button type="button" class="btn" onclick="addSponsorTierRow('', '')"><i class="fas fa-plus"></i> {{ t_add }}</button>
     </div>
     <input type="hidden" name="sponsor_tiers_json" id="sponsorTiersJson" value="{{ saved_config['sponsor_tiers_json'] | default('') }}">
     <div id="tierRowsWrap" style="display:flex; flex-direction:column; gap:8px;"></div>
@@ -15,15 +49,17 @@
 
 <script>
 (function(){
+    var phText = {{ t_ph | tojson }};
+    window._sponsorTierPh = phText;
     var raw = document.getElementById('sponsorTiersJson').value.trim();
     var tiers = [];
     if (raw) { try { tiers = JSON.parse(raw); } catch(e) { tiers = []; } }
     if (!Array.isArray(tiers) || tiers.length === 0) {
         var defUsd = Number(document.getElementById('fallbackCoffeeUsd').value || 1);
         tiers = [
-            { label: '☕ 커피 1잔', usd: defUsd },
-            { label: '🍰 커피 + 케이크', usd: 5 },
-            { label: '🚀 든든한 응원', usd: 10 }
+            { label: {{ d_t1 | tojson }}, usd: defUsd },
+            { label: {{ d_t2 | tojson }}, usd: 5 },
+            { label: {{ d_t3 | tojson }}, usd: 10 }
         ];
     }
     tiers.forEach(function(t){ addSponsorTierRow(t.label || '', t.usd || 1); });
@@ -39,7 +75,7 @@
                     list.push({ label: lbl, usd: Math.min(10000, usd) });
                 }
             });
-            if (list.length === 0) list.push({ label: '☕ 커피 1잔', usd: 1 });
+            if (list.length === 0) list.push({ label: {{ d_t1 | tojson }}, usd: 1 });
             document.getElementById('sponsorTiersJson').value = JSON.stringify(list);
             document.getElementById('fallbackCoffeeUsd').value = String(list[0].usd);
         });
@@ -51,11 +87,13 @@ function addSponsorTierRow(label, usd) {
     var row = document.createElement('div');
     row.className = 'tier-row';
     row.style.cssText = 'display:flex; gap:8px; align-items:center; flex-wrap:wrap;';
-    row.innerHTML = '<input type="text" class="input tier-label" placeholder="구분 이름 (예: ☕ 커피 1잔)" style="flex:1; min-width:200px;">'
+    row.innerHTML = '<input type="text" class="input tier-label" style="flex:1; min-width:200px;">'
         + '<input type="number" min="1" max="10000" class="input tier-usd" placeholder="USD ($)" style="width:110px; font-weight:800;">'
         + '<span style="font-size:13px; color:var(--muted);">USD ($)</span>'
         + '<button type="button" class="btn" style="color:#f87171;" onclick="this.parentElement.remove();"><i class="fas fa-trash"></i></button>';
-    row.querySelector('.tier-label').value = label;
+    var lblInput = row.querySelector('.tier-label');
+    lblInput.placeholder = window._sponsorTierPh || 'Tier label';
+    lblInput.value = label;
     row.querySelector('.tier-usd').value = usd || '';
     wrap.appendChild(row);
 }

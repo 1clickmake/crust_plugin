@@ -1,7 +1,7 @@
 {
   "id": "sponsor",
   "name": "Sponsor",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "plugin_type": "light",
   "uses_payment": true,
   "description": "Global coffee sponsorship widget powered by CRust Payment Gateway (Polar + PayPal)",
@@ -19,24 +19,60 @@
   "admin_settings": [
     {
       "key": "headline",
-      "label": "배너 제목",
+      "label": "Banner Title",
+      "label_i18n": {
+        "ko": "배너 제목",
+        "en": "Banner Title",
+        "ja": "バナータイトル",
+        "zh": "横幅标题"
+      },
       "type": "text",
       "default": "☕ Buy us a coffee & Support Open Source",
-      "help": "게시판 상단 후원 배너에 표시되는 제목입니다."
+      "help": "Title displayed on the sponsorship banner.",
+      "help_i18n": {
+        "ko": "게시판 상단 후원 배너에 표시되는 제목입니다.",
+        "en": "Title displayed on the sponsorship banner.",
+        "ja": "スポンサーバナーに表示されるタイトルです。",
+        "zh": "显示在赞助横幅上的标题。"
+      }
     },
     {
       "key": "subtext",
-      "label": "배너 설명 문구",
+      "label": "Banner Description",
+      "label_i18n": {
+        "ko": "배너 설명 문구",
+        "en": "Banner Description",
+        "ja": "バナー説明文",
+        "zh": "横幅说明文字"
+      },
       "type": "text",
       "default": "Your coffee sponsorship directly fuels new open-source releases in the CMAKE ecosystem.",
-      "help": "후원 배너 아래 보조 설명 문구입니다."
+      "help": "Supporting text below the banner title.",
+      "help_i18n": {
+        "ko": "후원 배너 아래 보조 설명 문구입니다.",
+        "en": "Supporting text below the banner title.",
+        "ja": "バナータイトルの下に表示される補足説明です。",
+        "zh": "横幅标题下方的辅助说明。"
+      }
     },
     {
       "key": "button_label",
-      "label": "후원 버튼 텍스트",
+      "label": "Button Text",
+      "label_i18n": {
+        "ko": "후원 버튼 텍스트",
+        "en": "Button Text",
+        "ja": "ボタンテキスト",
+        "zh": "按钮文字"
+      },
       "type": "text",
       "default": "☕ Support with Coffee",
-      "help": "위젯 버튼에 표시되는 텍스트입니다."
+      "help": "Label shown on the sponsorship button.",
+      "help_i18n": {
+        "ko": "위젯 버튼에 표시되는 텍스트입니다.",
+        "en": "Label shown on the sponsorship button.",
+        "ja": "ウィジェットボタンに表示されるテキストです。",
+        "zh": "赞助按钮上显示的文字。"
+      }
     }
   ]
 }
