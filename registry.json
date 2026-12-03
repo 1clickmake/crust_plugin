@@ -5,7 +5,7 @@
     {
       "id": "sponsor",
       "name": "Coffee & Pro Sponsor",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "plugin_type": "light",
       "summary": "Polar Embedded Checkout & PayPal global coffee sponsorship widget",
       "folder": "sponsor",

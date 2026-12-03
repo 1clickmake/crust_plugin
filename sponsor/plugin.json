@@ -1,7 +1,7 @@
 {
   "id": "sponsor",
   "name": "Coffee & Pro Sponsor",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "plugin_type": "light",
   "description": "Global coffee sponsorship widget powered by CRust Payment Gateway (Polar + PayPal)",
   "slots": [
@@ -14,6 +14,29 @@
       "name": "body_end",
       "template": "widgets/modal.html",
       "boards": ["pro_apply", "*"]
+    }
+  ],
+  "admin_settings": [
+    {
+      "key": "headline",
+      "label": "배너 제목",
+      "type": "text",
+      "default": "☕ Buy us a coffee & Support Open Source",
+      "help": "게시판 상단 후원 배너에 표시되는 제목입니다."
+    },
+    {
+      "key": "subtext",
+      "label": "배너 설명 문구",
+      "type": "text",
+      "default": "Your coffee sponsorship directly fuels new open-source releases in the CMAKE ecosystem.",
+      "help": "후원 배너 아래 보조 설명 문구입니다."
+    },
+    {
+      "key": "button_label",
+      "label": "후원 버튼 텍스트",
+      "type": "text",
+      "default": "☕ Support with Coffee",
+      "help": "실제 결제 금액($ USD)은 [플러그인 센터 -> 결제 설정]의 금액을 따릅니다."
     }
   ]
 }
