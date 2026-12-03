@@ -1,20 +1,20 @@
 {
   "id": "sponsor",
   "name": "Sponsor",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "plugin_type": "light",
+  "uses_payment": true,
   "description": "Global coffee sponsorship widget powered by CRust Payment Gateway (Polar + PayPal)",
-  "slots": [
-    {
-      "name": "board_top",
-      "template": "widgets/banner.html",
-      "boards": ["pro_apply", "*"]
-    },
-    {
-      "name": "body_end",
-      "template": "widgets/modal.html",
-      "boards": ["pro_apply", "*"]
-    }
+  "tables": [
+    "plugin_sponsor_logs"
+  ],
+  "files": [
+    "admin/settings.html",
+    "admin/widget_embed.html",
+    "widgets/banner.html",
+    "widgets/modal.html",
+    "migrations/install.sql",
+    "migrations/uninstall.sql"
   ],
   "admin_settings": [
     {
@@ -36,7 +36,7 @@
       "label": "후원 버튼 텍스트",
       "type": "text",
       "default": "☕ Support with Coffee",
-      "help": "실제 결제 금액($ USD)은 [플러그인 센터 -> 결제 설정]의 금액을 따릅니다."
+      "help": "위젯 버튼에 표시되는 텍스트입니다."
     }
   ]
 }

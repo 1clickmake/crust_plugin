@@ -1,0 +1,62 @@
+<!-- Sponsor Plugin Dedicated Settings Section -->
+<input type="hidden" name="coffee_usd" id="fallbackCoffeeUsd" value="{{ pay_cfg.coffee_usd }}">
+
+<div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+        <div>
+            <h3 style="margin:0;"><i class="fas fa-dollar-sign"></i> 2. 스폰 받을 금액 설정 (금액별 구분)</h3>
+            <p style="margin:4px 0 0; font-size:12.5px; color:var(--muted);">여러 금액 옵션을 등록하면 방문자가 결제 모달에서 원하는 금액을 직접 선택해 결제할 수 있습니다.</p>
+        </div>
+        <button type="button" class="btn" onclick="addSponsorTierRow('', '')"><i class="fas fa-plus"></i> 금액 옵션 추가</button>
+    </div>
+    <input type="hidden" name="sponsor_tiers_json" id="sponsorTiersJson" value="{{ saved_config['sponsor_tiers_json'] | default('') }}">
+    <div id="tierRowsWrap" style="display:flex; flex-direction:column; gap:8px;"></div>
+</div>
+
+<script>
+(function(){
+    var raw = document.getElementById('sponsorTiersJson').value.trim();
+    var tiers = [];
+    if (raw) { try { tiers = JSON.parse(raw); } catch(e) { tiers = []; } }
+    if (!Array.isArray(tiers) || tiers.length === 0) {
+        var defUsd = Number(document.getElementById('fallbackCoffeeUsd').value || 1);
+        tiers = [
+            { label: '☕ 커피 1잔', usd: defUsd },
+            { label: '🍰 커피 + 케이크', usd: 5 },
+            { label: '🚀 든든한 응원', usd: 10 }
+        ];
+    }
+    tiers.forEach(function(t){ addSponsorTierRow(t.label || '', t.usd || 1); });
+
+    var form = document.getElementById('pluginSettingsForm');
+    if (form) {
+        form.addEventListener('submit', function(){
+            var list = [];
+            document.querySelectorAll('#tierRowsWrap .tier-row').forEach(function(r){
+                var lbl = r.querySelector('.tier-label').value.trim();
+                var usd = parseInt(r.querySelector('.tier-usd').value, 10);
+                if (lbl && !isNaN(usd) && usd >= 1) {
+                    list.push({ label: lbl, usd: Math.min(10000, usd) });
+                }
+            });
+            if (list.length === 0) list.push({ label: '☕ 커피 1잔', usd: 1 });
+            document.getElementById('sponsorTiersJson').value = JSON.stringify(list);
+            document.getElementById('fallbackCoffeeUsd').value = String(list[0].usd);
+        });
+    }
+})();
+
+function addSponsorTierRow(label, usd) {
+    var wrap = document.getElementById('tierRowsWrap');
+    var row = document.createElement('div');
+    row.className = 'tier-row';
+    row.style.cssText = 'display:flex; gap:8px; align-items:center; flex-wrap:wrap;';
+    row.innerHTML = '<input type="text" class="input tier-label" placeholder="구분 이름 (예: ☕ 커피 1잔)" style="flex:1; min-width:200px;">'
+        + '<input type="number" min="1" max="10000" class="input tier-usd" placeholder="USD ($)" style="width:110px; font-weight:800;">'
+        + '<span style="font-size:13px; color:var(--muted);">USD ($)</span>'
+        + '<button type="button" class="btn" style="color:#f87171;" onclick="this.parentElement.remove();"><i class="fas fa-trash"></i></button>';
+    row.querySelector('.tier-label').value = label;
+    row.querySelector('.tier-usd').value = usd || '';
+    wrap.appendChild(row);
+}
+</script>

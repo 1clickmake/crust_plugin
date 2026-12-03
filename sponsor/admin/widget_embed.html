@@ -1,0 +1,23 @@
+<!-- Sponsor Widget Embed Section -->
+<div class="card" style="margin-top:20px;">
+    <h3 style="margin:0 0 6px;"><i class="fas fa-code"></i> 4. 위젯 설치 소스 코드 (원하는 위치에 붙여넣기)</h3>
+    <p style="margin:0 0 14px; font-size:12.5px; color:var(--muted);">아래 코드를 게시판 스킨이나 페이지 HTML의 원하는 위치에 그대로 붙여넣으세요.</p>
+
+    <div style="margin-bottom:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong style="font-size:13px;">① 배너 + 결제 버튼 전체 위젯</strong>
+            <button type="button" class="btn" onclick="copyPluginWidgetCode('widgetCodeFull', this)"><i class="fas fa-copy"></i> 복사</button>
+        </div>
+        <textarea id="widgetCodeFull" readonly rows="2" class="input" style="width:100%; font-family:monospace; font-size:12px;">&lt;div id="crust-sponsor-widget"&gt;&lt;/div&gt;
+&lt;script defer src="{{ site_origin }}/api/plugins/{{ plugin.id }}/widget.js"&gt;&lt;/script&gt;</textarea>
+    </div>
+
+    <div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong style="font-size:13px;">② 버튼만 원하는 위치에 넣기</strong>
+            <button type="button" class="btn" onclick="copyPluginWidgetCode('widgetCodeBtn', this)"><i class="fas fa-copy"></i> 복사</button>
+        </div>
+        <textarea id="widgetCodeBtn" readonly rows="2" class="input" style="width:100%; font-family:monospace; font-size:12px;">&lt;button type="button" onclick="openCRustSponsorModal()" style="padding:10px 18px;border-radius:10px;border:none;background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;font-weight:800;cursor:pointer;"&gt;{{ saved_config['button_label'] | default('☕ Support with Coffee') }}&lt;/button&gt;
+&lt;script defer src="{{ site_origin }}/api/plugins/{{ plugin.id }}/widget.js"&gt;&lt;/script&gt;</textarea>
+    </div>
+</div>

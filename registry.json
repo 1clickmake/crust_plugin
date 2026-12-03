@@ -5,13 +5,17 @@
     {
       "id": "sponsor",
       "name": "Sponsor",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "plugin_type": "light",
       "summary": "Polar Embedded Checkout & PayPal global coffee sponsorship widget",
       "folder": "sponsor",
       "files": [
+        "admin/settings.html",
+        "admin/widget_embed.html",
         "widgets/banner.html",
-        "widgets/modal.html"
+        "widgets/modal.html",
+        "migrations/install.sql",
+        "migrations/uninstall.sql"
       ]
     }
   ]
