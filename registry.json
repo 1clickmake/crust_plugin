@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "updated_at": "2026-12-03",
+  "plugins": [
+    {
+      "id": "sponsor",
+      "name": "Coffee & Pro Sponsor",
+      "version": "1.0.0",
+      "plugin_type": "light",
+      "summary": "Polar Embedded Checkout & PayPal global coffee sponsorship widget",
+      "folder": "sponsor",
+      "files": [
+        "widgets/banner.html",
+        "widgets/modal.html"
+      ]
+    }
+  ]
+}

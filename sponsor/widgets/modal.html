@@ -1,0 +1,58 @@
+<script defer src="https://cdn.jsdelivr.net/npm/@polar-sh/checkout@latest/dist/embed.global.js"></script>
+<div id="crustSponsorModal" style="display:none; position:fixed; inset:0; z-index:99999; background:rgba(2,6,23,0.72); backdrop-filter:blur(6px); align-items:center; justify-content:center; padding:16px;" onclick="if(event.target===this)this.style.display='none'">
+  <div style="width:100%; max-width:420px; background:#0f172a; color:#f8fafc; border:1px solid rgba(245,158,11,0.4); border-radius:20px; padding:26px 24px; position:relative;">
+    <button type="button" onclick="document.getElementById('crustSponsorModal').style.display='none'" style="position:absolute; top:16px; right:16px; width:32px; height:32px; border-radius:50%; border:1px solid rgba(148,163,184,0.25); background:rgba(255,255,255,0.05); color:#cbd5e1; cursor:pointer;">✕</button>
+    <h3 style="margin:0 0 8px;">☕ Support CMAKE</h3>
+    <p style="margin:0 0 16px; font-size:13.5px; color:#cbd5e1;">Thank you for supporting our open-source work!</p>
+    <div id="crustSponsorPolarWrap" style="display:none; margin-bottom:10px;">
+      <button type="button" id="crustSponsorPolarBtn" onclick="crustSponsorPay('polar', this)" style="width:100%; padding:12px; border-radius:10px; border:none; background:linear-gradient(135deg,#6366f1,#3b82f6); color:#fff; font-weight:800; cursor:pointer;">💳 Card Checkout (Polar)</button>
+    </div>
+    <div id="crustSponsorPaypalWrap" style="display:none;">
+      <button type="button" id="crustSponsorPaypalBtn" onclick="crustSponsorPay('paypal', this)" style="width:100%; padding:12px; border-radius:10px; border:none; background:#0070ba; color:#fff; font-weight:800; cursor:pointer;">🅿️ Pay with PayPal</button>
+    </div>
+  </div>
+</div>
+<script>
+window.openCRustSponsorModal = function () {
+  var m = document.getElementById('crustSponsorModal');
+  if (m) m.style.display = 'flex';
+  fetch('/api/payment/config').then(function(r){ return r.json(); }).then(function(d){
+    if (!d || !d.success) return;
+    var usd = d.coffee_usd || 1;
+    var pw = document.getElementById('crustSponsorPolarWrap');
+    var pb = document.getElementById('crustSponsorPolarBtn');
+    if (pw) pw.style.display = d.polar_enabled ? 'block' : 'none';
+    if (pb) pb.textContent = '💳 Card Checkout ($' + usd + ' · Polar)';
+    var ppw = document.getElementById('crustSponsorPaypalWrap');
+    var ppb = document.getElementById('crustSponsorPaypalBtn');
+    if (ppw) ppw.style.display = d.paypal_enabled ? 'block' : 'none';
+    if (ppb) ppb.textContent = '🅿️ Pay with PayPal ($' + usd + ')';
+  }).catch(function(){});
+};
+window.crustSponsorPay = function (provider, btn) {
+  var orig = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = '⏳ Preparing checkout...';
+  var endpoint = provider === 'paypal' ? '/api/payment/paypal/checkout' : '/api/payment/polar/checkout';
+  fetch(endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ product_key: 'coffee' })
+  })
+  .then(function(r){ return r.json().then(function(d){ return { ok: r.ok, d: d }; }); })
+  .then(function(res){
+    if (!res.ok || !res.d.success) { alert((res.d && res.d.error) || 'Checkout failed'); return; }
+    var url = res.d.checkout_url || res.d.approve_url;
+    if (provider === 'polar') {
+      var embedApi = (window.Polar && window.Polar.EmbedCheckout) || window.PolarEmbedCheckout;
+      if (embedApi && typeof embedApi.create === 'function') {
+        document.getElementById('crustSponsorModal').style.display = 'none';
+        embedApi.create(url, { theme: 'dark' });
+        return;
+      }
+    }
+    window.open(url, '_blank');
+  })
+  .finally(function(){ btn.disabled = false; btn.textContent = orig; });
+};
+</script>
