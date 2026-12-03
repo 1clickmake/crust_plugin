@@ -1,7 +1,7 @@
 {
   "id": "sponsor",
-  "name": "Coffee & Pro Sponsor",
-  "version": "1.0.1",
+  "name": "Sponsor",
+  "version": "1.0.2",
   "plugin_type": "light",
   "description": "Global coffee sponsorship widget powered by CRust Payment Gateway (Polar + PayPal)",
   "slots": [
