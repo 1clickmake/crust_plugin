@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-03",
+  "updated_at": "2026-12-06",
   "plugins": [
     {
       "id": "sponsor",
@@ -17,6 +17,15 @@
         "migrations/install.sql",
         "migrations/uninstall.sql"
       ]
+    },
+    {
+      "id": "messenger_alerts",
+      "name": "Messenger Alerts",
+      "version": "1.0.0",
+      "plugin_type": "light",
+      "summary": "Real-time Telegram, Slack & Discord alerts for new signups, posts, and comments",
+      "folder": "messenger_alerts",
+      "files": []
     }
   ]
 }

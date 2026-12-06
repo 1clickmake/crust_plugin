@@ -1,0 +1,164 @@
+{
+  "id": "messenger_alerts",
+  "name": "Messenger Alerts",
+  "version": "1.0.0",
+  "plugin_type": "light",
+  "uses_payment": false,
+  "description": "Real-time Telegram, Slack, and Discord alerts on new member registrations, posts, and comments.",
+  "tables": [],
+  "files": [],
+  "admin_settings": [
+    {
+      "key": "telegram_bot_token",
+      "label": "Telegram Bot Token",
+      "label_i18n": {
+        "ko": "Telegram 봇 토큰",
+        "en": "Telegram Bot Token",
+        "ja": "Telegram ボットトークン",
+        "zh": "Telegram 机器人令牌"
+      },
+      "type": "password",
+      "default": "",
+      "help": "Bot token from @BotFather (e.g. 123456:ABC...).",
+      "help_i18n": {
+        "ko": "@BotFather에서 발급받은 봇 토큰 (예: 123456:ABC...)",
+        "en": "Bot token from @BotFather (e.g. 123456:ABC...).",
+        "ja": "@BotFather で取得したボットトークン (例: 123456:ABC...)",
+        "zh": "从 @BotFather 获取的机器人令牌 (例如: 123456:ABC...)"
+      }
+    },
+    {
+      "key": "telegram_chat_id",
+      "label": "Telegram Chat ID",
+      "label_i18n": {
+        "ko": "Telegram Chat ID",
+        "en": "Telegram Chat ID",
+        "ja": "Telegram チャットID",
+        "zh": "Telegram 聊天 ID"
+      },
+      "type": "text",
+      "default": "",
+      "help": "Target user, group, or channel ID (e.g. 6389625508 or -100...).",
+      "help_i18n": {
+        "ko": "알림을 받을 사용자/그룹/채널 ID (예: 6389625508 또는 -100...)",
+        "en": "Target user, group, or channel ID (e.g. 6389625508 or -100...).",
+        "ja": "通知先のユーザー/グループ/チャンネルID (例: 6389625508 または -100...)",
+        "zh": "接收通知的用户/群组/频道 ID (例如: 6389625508 或 -100...)"
+      }
+    },
+    {
+      "key": "slack_webhook_url",
+      "label": "Slack Webhook URL",
+      "label_i18n": {
+        "ko": "Slack Webhook URL",
+        "en": "Slack Webhook URL",
+        "ja": "Slack Webhook URL",
+        "zh": "Slack Webhook URL"
+      },
+      "type": "text",
+      "default": "",
+      "help": "Slack Incoming Webhook URL (https://hooks.slack.com/services/...).",
+      "help_i18n": {
+        "ko": "Slack Incoming Webhook URL (https://hooks.slack.com/services/...)",
+        "en": "Slack Incoming Webhook URL (https://hooks.slack.com/services/...).",
+        "ja": "Slack Incoming Webhook URL (https://hooks.slack.com/services/...)",
+        "zh": "Slack Incoming Webhook URL (https://hooks.slack.com/services/...)"
+      }
+    },
+    {
+      "key": "discord_webhook_url",
+      "label": "Discord Webhook URL",
+      "label_i18n": {
+        "ko": "Discord Webhook URL",
+        "en": "Discord Webhook URL",
+        "ja": "Discord Webhook URL",
+        "zh": "Discord Webhook URL"
+      },
+      "type": "text",
+      "default": "",
+      "help": "Discord Channel Webhook URL (https://discord.com/api/webhooks/...).",
+      "help_i18n": {
+        "ko": "Discord 채널 Webhook URL (https://discord.com/api/webhooks/...)",
+        "en": "Discord Channel Webhook URL (https://discord.com/api/webhooks/...).",
+        "ja": "Discord チャンネル Webhook URL (https://discord.com/api/webhooks/...)",
+        "zh": "Discord 频道 Webhook URL (https://discord.com/api/webhooks/...)"
+      }
+    },
+    {
+      "key": "notify_member_joined",
+      "label": "Alert on New Member Registration",
+      "label_i18n": {
+        "ko": "신규 회원가입 시 알림",
+        "en": "Alert on New Member Registration",
+        "ja": "新規会員登録時に通知",
+        "zh": "新会员注册时通知"
+      },
+      "type": "checkbox",
+      "default": "1",
+      "help": "Send an alert whenever a new user signs up.",
+      "help_i18n": {
+        "ko": "새 회원이 가입하면 즉시 메신저 알림을 보냅니다.",
+        "en": "Send an alert whenever a new user signs up.",
+        "ja": "新しいユーザーが登録されるとすぐにメッセンジャー通知を送信します。",
+        "zh": "每当有新用户注册时立即发送消息通知。"
+      }
+    },
+    {
+      "key": "notify_post_created",
+      "label": "Alert on New Post Created",
+      "label_i18n": {
+        "ko": "새 게시글 등록 시 알림",
+        "en": "Alert on New Post Created",
+        "ja": "新規投稿時に通知",
+        "zh": "发布新帖时通知"
+      },
+      "type": "checkbox",
+      "default": "1",
+      "help": "Send an alert whenever a new post is published.",
+      "help_i18n": {
+        "ko": "새 게시글이 등록되면 즉시 메신저 알림을 보냅니다.",
+        "en": "Send an alert whenever a new post is published.",
+        "ja": "新しい投稿が公開されるとすぐにメッセンジャー通知を送信します。",
+        "zh": "每当发布新帖子时立即发送消息通知。"
+      }
+    },
+    {
+      "key": "notify_comment_created",
+      "label": "Alert on New Comment",
+      "label_i18n": {
+        "ko": "새 댓글 등록 시 알림",
+        "en": "Alert on New Comment",
+        "ja": "新規コメント時に通知",
+        "zh": "发布新评论时通知"
+      },
+      "type": "checkbox",
+      "default": "0",
+      "help": "Send an alert whenever a new comment is posted.",
+      "help_i18n": {
+        "ko": "새 댓글이 등록되면 즉시 메신저 알림을 보냅니다.",
+        "en": "Send an alert whenever a new comment is posted.",
+        "ja": "新しいコメントが投稿されるとすぐにメッセンジャー通知を送信します。",
+        "zh": "每当发表新评论时立即发送消息通知。"
+      }
+    },
+    {
+      "key": "site_base_url",
+      "label": "Site Base URL (for clickable links)",
+      "label_i18n": {
+        "ko": "사이트 기본 URL (게시글 바로가기 링크용)",
+        "en": "Site Base URL (for clickable links)",
+        "ja": "サイト基本URL (リンク表示用)",
+        "zh": "网站基础 URL (用于直达链接)"
+      },
+      "type": "text",
+      "default": "",
+      "help": "Optional public URL without trailing slash (e.g. https://forum.cmake.work).",
+      "help_i18n": {
+        "ko": "알림에 게시글 링크를 포함할 기본 URL (예: https://forum.cmake.work)",
+        "en": "Optional public URL without trailing slash (e.g. https://forum.cmake.work).",
+        "ja": "通知にリンクを含めるベースURL (例: https://forum.cmake.work)",
+        "zh": "可选的公开网站 URL，不含末尾斜杠 (例如: https://forum.cmake.work)"
+      }
+    }
+  ]
+}
