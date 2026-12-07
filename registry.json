@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-06",
+  "updated_at": "2026-12-07",
   "plugins": [
     {
       "id": "sponsor",
@@ -26,6 +26,18 @@
       "summary": "Real-time Telegram, Slack & Discord alerts for new signups, posts, and comments",
       "folder": "messenger_alerts",
       "files": []
+    },
+    {
+      "id": "citem",
+      "name": "CItem Market",
+      "version": "1.0.0",
+      "plugin_type": "light",
+      "summary": "Digital content & template marketplace with Free orders, Polar checkout, My Purchases & Admin order logs",
+      "folder": "citem",
+      "files": [
+        "migrations/install.sql",
+        "migrations/uninstall.sql"
+      ]
     }
   ]
 }

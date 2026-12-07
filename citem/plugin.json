@@ -1,0 +1,37 @@
+{
+  "id": "citem",
+  "name": "CItem Market",
+  "version": "1.0.0",
+  "plugin_type": "light",
+  "uses_payment": true,
+  "description": "Lightweight digital content & template marketplace (Free 0-dollar orders + Polar Live Checkout, My Purchased Items, and Admin real-time order dashboard).",
+  "tables": [
+    "plugin_citem_items",
+    "plugin_citem_orders"
+  ],
+  "files": [
+    "migrations/install.sql",
+    "migrations/uninstall.sql"
+  ],
+  "admin_settings": [
+    {
+      "key": "market_title",
+      "label": "Market Title",
+      "label_i18n": {
+        "ko": "마켓 제목",
+        "en": "Market Title",
+        "ja": "マーケットタイトル",
+        "zh": "商店名称"
+      },
+      "type": "text",
+      "default": "CItem Market",
+      "help": "Display title for your CItem digital storefront.",
+      "help_i18n": {
+        "ko": "마켓 상단에 표시될 이름입니다.",
+        "en": "Display title for your CItem digital storefront.",
+        "ja": "ストア上部に表示されるタイトルです。",
+        "zh": "商店顶部显示的名称。"
+      }
+    }
+  ]
+}
