@@ -44,12 +44,16 @@
         <button type="button" class="btn" onclick="addSponsorTierRow('', '')"><i class="fas fa-plus"></i> {{ t_add }}</button>
     </div>
     <input type="hidden" name="sponsor_tiers_json" id="sponsorTiersJson" value="{{ saved_config['sponsor_tiers_json'] | default('') }}">
-    <div id="tierRowsWrap" style="display:flex; flex-direction:column; gap:8px;"></div>
+    <div id="tierRowsWrap" style="display:flex; flex-direction:column; gap:8px;" data-ph="{{ t_ph }}" data-d1="{{ d_t1 }}" data-d2="{{ d_t2 }}" data-d3="{{ d_t3 }}"></div>
 </div>
 
 <script>
 (function(){
-    var phText = {{ t_ph | tojson }};
+    var wrapEl = document.getElementById('tierRowsWrap');
+    var phText = (wrapEl && wrapEl.dataset.ph) || 'Tier label';
+    var d1Text = (wrapEl && wrapEl.dataset.d1) || '☕ 1 Coffee';
+    var d2Text = (wrapEl && wrapEl.dataset.d2) || '🍰 Coffee & Cake';
+    var d3Text = (wrapEl && wrapEl.dataset.d3) || '🚀 Super Supporter';
     window._sponsorTierPh = phText;
     var raw = document.getElementById('sponsorTiersJson').value.trim();
     var tiers = [];
@@ -57,9 +61,9 @@
     if (!Array.isArray(tiers) || tiers.length === 0) {
         var defUsd = Number(document.getElementById('fallbackCoffeeUsd').value || 1);
         tiers = [
-            { label: {{ d_t1 | tojson }}, usd: defUsd },
-            { label: {{ d_t2 | tojson }}, usd: 5 },
-            { label: {{ d_t3 | tojson }}, usd: 10 }
+            { label: d1Text, usd: defUsd },
+            { label: d2Text, usd: 5 },
+            { label: d3Text, usd: 10 }
         ];
     }
     tiers.forEach(function(t){ addSponsorTierRow(t.label || '', t.usd || 1); });
@@ -75,7 +79,7 @@
                     list.push({ label: lbl, usd: Math.min(10000, usd) });
                 }
             });
-            if (list.length === 0) list.push({ label: {{ d_t1 | tojson }}, usd: 1 });
+            if (list.length === 0) list.push({ label: d1Text, usd: 1 });
             document.getElementById('sponsorTiersJson').value = JSON.stringify(list);
             document.getElementById('fallbackCoffeeUsd').value = String(list[0].usd);
         });
