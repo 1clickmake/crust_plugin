@@ -11,6 +11,7 @@ CREATE TABLE IF NOT EXISTS plugin_citem_items (
     file_name TEXT NOT NULL DEFAULT '',
     description_html TEXT NOT NULL DEFAULT '',
     download_count INTEGER NOT NULL DEFAULT 0,
+    download_days INTEGER NOT NULL DEFAULT 30,
     is_active INTEGER NOT NULL DEFAULT 1,
     created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
@@ -24,5 +25,7 @@ CREATE TABLE IF NOT EXISTS plugin_citem_orders (
     provider_order_id TEXT NOT NULL DEFAULT '',
     buyer_email TEXT NOT NULL DEFAULT '',
     status TEXT NOT NULL DEFAULT 'pending',
+    expires_at TEXT NOT NULL DEFAULT '',
+    order_dl_count INTEGER NOT NULL DEFAULT 0,
     created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
